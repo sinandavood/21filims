@@ -1,0 +1,92 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow-x: hidden;
+    background: black;
+}
+
+/* Video Background */
+.video-background {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.video-background video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.5);
+}
+
+/* Film Grain Overlay */
+.film-grain {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/noise.png');
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+/* Content */
+.main-content {
+    position: relative;
+    z-index: 1;
+    padding: 0 10vw;
+}
+
+.scene {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.scene h1, .scene h2 {
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, white, rgba(255,255,255,0.7));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    overflow: hidden;
+}
+
+.scene p {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.fade-img {
+    margin-top: 30px;
+    max-width: 80%;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Mask Text Animation */
+.mask-text {
+    display: inline-block;
+    position: relative;
+}
+
+.mask-text::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: black;
+    transform: translateX(0%);
+}
